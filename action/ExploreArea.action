@@ -1,0 +1,18 @@
+# Autonomous frontier exploration as a long-running, cancellable primitive.
+# Owned by dome_nav; called by the dome_mission FSM (F35). Cancelling the goal
+# is the "explore stop" preempt. Result outcome mirrors the explorer's internal
+# GoalDecision so the node maps 1:1.
+
+# --- Goal ---
+string map_name        # SLAM map identity (slam_manager); empty = running session's map
+---
+# --- Result ---
+uint8 EXPLORED_DONE=0       # no frontiers left; space fully surveyed
+uint8 STOPPED=1             # preempted by cancel (explore stop)
+uint8 NO_TARGETS_BLOCKED=2  # frontiers remain but all blacklisted/unreachable
+uint8 outcome
+---
+# --- Feedback ---
+uint32 frontiers_remaining          # frontier clusters still open
+float32 explored_area_m2            # known-space area so far
+geometry_msgs/Point current_goal    # frontier goal currently pursued, map frame
